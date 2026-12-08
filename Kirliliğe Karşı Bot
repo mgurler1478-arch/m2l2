@@ -1,0 +1,57 @@
+import os
+import random
+import discord
+from discord.ext import commands
+intents = discord.Intents.default()
+intents.message_content = True
+
+bot = commands.Bot(command_prefix='$', intents=intents)
+
+@bot.event
+async def on_ready():
+    print(f'{bot.user} olarak giriş yaptık')
+
+@bot.command()
+async def hello(ctx):
+    await ctx.send(f'Merhaba! Ben {bot.user}, kirliliğe karşı bir Discord sohbet botuyum!')
+
+@bot.command()
+async def plastik(ctx):
+    with open(r"kutular\plastikatikkutusu.jpeg", "rb") as f:
+        picture = discord.File(f)
+        await ctx.send("Plastik atıklar sarı renkli geri dönüşüm kutusuna atılır.", file=picture)
+  
+@bot.command()
+async def cam(ctx):
+    with open(r"kutular\camatikkutusu.jpeg", "rb") as f:
+        picture = discord.File(f)
+        await ctx.send("Cam atıklar yeşil renkli geri dönüşüm kutusuna atılır.", file=picture)
+
+@bot.command()
+async def kagit(ctx):
+    with open(r"kutular\kagitatikkutusu.jpeg", "rb") as f:
+        picture = discord.File(f)
+        await ctx.send("Kağıt atıklar mavi renkli geri dönüşüm kutusuna atılır.", file=picture)
+
+@bot.command()
+async def metal(ctx):
+    with open(r"kutular\metalatikkutusu.jpeg", "rb") as f:
+        picture = discord.File(f)
+        await ctx.send("Metal atıklar gri renkli geri dönüşüm kutusuna atılır.", file=picture)
+
+@bot.command()
+async def organik(ctx):
+    with open(r"kutular\organikatikkutusu.jpeg", "rb") as f:
+        picture = discord.File(f)
+        await ctx.send("Organik atıklar kahverengi renkli geri dönüşüm kutusuna atılır.", file=picture)
+
+@bot.command()
+async def esyayigeridonustur(ctx):
+    with open(r"kutular\geri donusturulmus esya.jpeg", "rb") as f:
+        picture = discord.File(f)
+        await ctx.send("Örneğin; boş pet şişeleri kesip boyayarak saksı, kalemlik veya balkonun için kuş yemliği yapabilir, cam kavanoz ve şişeleri ise ip ya da boya ile süsleyerek şık birer mumluk, vazo veya mutfak baharatlığı haline getirebilirsin. Benzer şekilde metal konserve kutuları masaüstü kalemlik veya bahçe feneri olarak değerlendirilebilirken; tuvalet kâğıdı rulolarından kablo toplayıcı ve çok bölmeli kalem organizeri, ayakkabı veya kargo kutularından ise çekmece içi düzenleyici ve takı kutusu tasarlanabilir. Tekstil tarafında eski kot pantolonlar dayanıklı alışveriş çantalarına, önlüklere ya da kırlent kılıflarına; pamuklu eski tişörtler ise kesilip düğümlenerek dikişsiz bez çantalara ve örgülü paspaslara kolayca dönüşür. Ayrıca ahşap meyve kasaları zımparalanıp verniklenerek duvar rafı veya kitaplık olabilir, yoğurt kapları dikiş kutusu olarak kullanılabilir ve eski CD'ler bardak altlığı ya da ayna çerçevesi süslemesinde değerlendirilebilir.", file=picture)
+
+
+
+bot.run("Gizli Token Buraya")
+intents = discord.I
